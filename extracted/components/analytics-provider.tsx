@@ -1,38 +1,52 @@
-'use client';
+"use client";
 
-import { usePathname, useSearchParams } from 'next/navigation';
-import Script from 'next/script';
-import { useEffect, useState } from 'react';
-import { analyticsConfig, getAnalyticsConsent, setAnalyticsConsent, trackPageView } from '@/lib/analytics';
+import { usePathname, useSearchParams } from "next/navigation";
+import Script from "next/script";
+import { useEffect, useState } from "react";
+import {
+  analyticsConfig,
+  getAnalyticsConsent,
+  setAnalyticsConsent,
+  trackPageView,
+} from "@/lib/analytics";
 
 export function AnalyticsProvider() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [consent, setConsent] = useState<'granted' | 'denied' | 'unknown'>(getAnalyticsConsent());
-  const consentReady = consent !== 'unknown';
+  const [consent, setConsent] = useState<"granted" | "denied" | "unknown">(
+    getAnalyticsConsent(),
+  );
+  const consentReady = consent !== "unknown";
 
   useEffect(() => {
     const nextConsent = getAnalyticsConsent();
     setConsent(nextConsent);
 
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'consent_default', analytics_storage: nextConsent });
+      window.dataLayer.push({
+        event: "consent_default",
+        analytics_storage: nextConsent,
+      });
       if (window.gtag) {
-        window.gtag('consent', 'default', {
+        window.gtag("consent", "default", {
           analytics_storage: nextConsent,
-          ad_storage: 'denied',
+          ad_storage: "denied",
           functionality_storage: nextConsent,
-          personalization_storage: 'denied',
-          security_storage: 'granted',
+          personalization_storage: "denied",
+          security_storage: "granted",
         });
       }
     }
   }, []);
 
   useEffect(() => {
-    if (!consentReady || consent !== 'granted') return;
-    trackPageView(pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : ''), document.title);
+    if (!consentReady || consent !== "granted") return;
+    trackPageView(
+      pathname +
+        (searchParams?.toString() ? `?${searchParams.toString()}` : ""),
+      document.title,
+    );
   }, [consent, consentReady, pathname, searchParams]);
 
   return (
@@ -44,7 +58,10 @@ export function AnalyticsProvider() {
       ) : null}
       {analyticsConfig.gaMeasurementId ? (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.gaMeasurementId}`} strategy="afterInteractive" />
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.gaMeasurementId}`}
+            strategy="afterInteractive"
+          />
           <Script id="ga4-init" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
@@ -71,13 +88,13 @@ export function AnalyticsProvider() {
         <button
           type="button"
           onClick={() => {
-            const nextConsent = consent === 'granted' ? 'denied' : 'granted';
+            const nextConsent = consent === "granted" ? "denied" : "granted";
             setAnalyticsConsent(nextConsent);
             setConsent(nextConsent);
           }}
           className="focus:outline-none"
         >
-          {consent === 'granted' ? 'Analytics enabled' : 'Analytics disabled'}
+          {consent === "granted" ? "Analytics enabled" : "Analytics disabled"}
         </button>
       </div>
     </>

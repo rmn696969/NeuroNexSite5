@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -12,7 +12,7 @@ export default function NotFound() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="relative z-10"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200 backdrop-blur">
@@ -23,7 +23,8 @@ export default function NotFound() {
             Похоже, эта страница не существует.
           </h1>
           <p className="mt-6 max-w-[620px] text-lg leading-8 text-slate-300">
-            Мы не нашли нужную страницу, но можем быстро вернуть вас на главный путь развития бизнеса.
+            Мы не нашли нужную страницу, но можем быстро вернуть вас на главный
+            путь развития бизнеса.
           </p>
           <Link
             href="/"
@@ -37,7 +38,7 @@ export default function NotFound() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative mx-auto aspect-square w-full max-w-[560px]"
         >
           <div className="absolute inset-0 rounded-[2.8rem] border border-cyan-400/20 bg-slate-950/60 shadow-[0_0_220px_rgba(41,182,255,0.16)]" />
@@ -45,12 +46,12 @@ export default function NotFound() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,245,255,0.14),transparent_28%),radial-gradient(circle_at_80%_30%,rgba(107,77,255,0.12),transparent_24%)]" />
             <motion.div
               animate={{ y: [0, -8, 0], rotate: [0, 0.4, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute left-[18%] top-[18%] h-[180px] w-[180px] rounded-full border border-cyan-400/20 bg-cyan-400/10 blur-3xl"
             />
             <motion.div
               animate={{ y: [0, 10, 0], rotate: [0, -0.4, 0] }}
-              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
               className="absolute bottom-[20%] right-[16%] h-[160px] w-[160px] rounded-full border border-violet-500/20 bg-violet-500/10 blur-3xl"
             />
             <div className="absolute inset-x-[18%] bottom-[18%] h-[120px] rounded-full border border-cyan-400/15 bg-cyan-400/5 blur-2xl" />

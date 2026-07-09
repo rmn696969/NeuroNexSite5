@@ -1,11 +1,15 @@
-'use client';
+"use client";
 
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const springProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 20, mass: 0.3 });
+  const springProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 20,
+    mass: 0.3,
+  });
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

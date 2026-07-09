@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 export function LoadingState() {
   return (
@@ -8,7 +8,7 @@ export function LoadingState() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-24 sm:px-8 lg:px-10"
     >
       <div className="h-3 w-36 animate-pulse rounded-full bg-white/10" />

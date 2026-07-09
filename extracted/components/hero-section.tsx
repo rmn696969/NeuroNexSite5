@@ -1,19 +1,27 @@
-'use client';
+"use client";
 
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { AmbientGlow, AnimatedParticles, GridTexture } from './ui/decorative-elements';
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  AmbientGlow,
+  AnimatedParticles,
+  GridTexture,
+} from "./ui/decorative-elements";
 
-const metrics = ['Работает 24/7', 'Быстрый запуск', 'Масштабируется вместе с бизнесом'];
+const metrics = [
+  "Работает 24/7",
+  "Быстрый запуск",
+  "Масштабируется вместе с бизнесом",
+];
 
 const nodes = [
-  { label: 'Бизнес-системы', className: 'left-[8%] top-[18%]' },
-  { label: 'Коммуникации', className: 'right-[10%] top-[24%]' },
-  { label: 'Аналитика', className: 'left-[16%] bottom-[24%]' },
-  { label: 'Маркетинг', className: 'right-[16%] bottom-[18%]' },
-  { label: 'Документы', className: 'left-[48%] top-[12%]' },
-  { label: 'Облачные сервисы', className: 'left-[46%] bottom-[26%]' },
+  { label: "Бизнес-системы", className: "left-[8%] top-[18%]" },
+  { label: "Коммуникации", className: "right-[10%] top-[24%]" },
+  { label: "Аналитика", className: "left-[16%] bottom-[24%]" },
+  { label: "Маркетинг", className: "right-[16%] bottom-[18%]" },
+  { label: "Документы", className: "left-[48%] top-[12%]" },
+  { label: "Облачные сервисы", className: "left-[46%] bottom-[26%]" },
 ];
 
 export function HeroSection() {
@@ -21,29 +29,42 @@ export function HeroSection() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (reduce || typeof window === 'undefined') return;
+    if (reduce || typeof window === "undefined") return;
     const handleMove = (event: MouseEvent) => {
       const x = (event.clientX / window.innerWidth - 0.5) * 10;
       const y = (event.clientY / window.innerHeight - 0.5) * 8;
       setTilt({ x: -y, y: x });
     };
-    window.addEventListener('mousemove', handleMove);
-    return () => window.removeEventListener('mousemove', handleMove);
+    window.addEventListener("mousemove", handleMove);
+    return () => window.removeEventListener("mousemove", handleMove);
   }, [reduce]);
 
   const entrance = reduce
     ? { initial: {}, animate: {} }
-    : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, ease: 'easeOut' } };
+    : {
+        initial: { opacity: 0, y: 24 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.7, ease: "easeOut" },
+      };
 
   return (
-    <section id="home" className="relative isolate flex min-h-screen items-center overflow-hidden px-6 py-20 sm:py-24 lg:px-10 lg:py-28">
+    <section
+      id="home"
+      className="relative isolate flex min-h-screen items-center overflow-hidden px-6 py-20 sm:py-24 lg:px-10 lg:py-28"
+    >
       <AmbientGlow />
       <GridTexture />
       <AnimatedParticles />
 
       <div className="relative mx-auto flex w-full max-w-1440 flex-col items-center justify-center gap-12 lg:flex-row lg:gap-14 xl:gap-20">
         <motion.div
-          {...(!reduce ? { initial: entrance.initial, animate: entrance.animate, transition: entrance.transition } : {})}
+          {...(!reduce
+            ? {
+                initial: entrance.initial,
+                animate: entrance.animate,
+                transition: entrance.transition,
+              }
+            : {})}
           className="w-full max-w-[760px]"
         >
           <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-cyan-400/18 bg-cyan-400/8 px-4 py-2 text-sm text-cyan-200 backdrop-blur-sm">
@@ -60,8 +81,9 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-6 max-w-[720px] text-[1.125rem] leading-7 text-slate-300 sm:text-[1.125rem]">
-            Создаем интеллектуальные цифровые системы, которые помогают компаниям повышать прибыль, ускорять процессы и
-            освобождать людей от рутинной работы.
+            Создаем интеллектуальные цифровые системы, которые помогают
+            компаниям повышать прибыль, ускорять процессы и освобождать людей от
+            рутинной работы.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -88,7 +110,10 @@ export function HeroSection() {
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {metrics.map((metric) => (
-              <div key={metric} className="surface-panel px-4 py-4 text-sm text-slate-200">
+              <div
+                key={metric}
+                className="surface-panel px-4 py-4 text-sm text-slate-200"
+              >
                 {metric}
               </div>
             ))}
@@ -96,31 +121,71 @@ export function HeroSection() {
 
           <div className="mt-6 flex items-center gap-4 text-sm text-slate-400">
             <span className="muted">Доверяют:</span>
-            <span className="surface-panel px-3 py-1 text-xs">Enterprise A</span>
+            <span className="surface-panel px-3 py-1 text-xs">
+              Enterprise A
+            </span>
             <span className="surface-panel px-3 py-1 text-xs">Retail B</span>
             <span className="surface-panel px-3 py-1 text-xs">Fintech C</span>
           </div>
         </motion.div>
 
         <motion.div
-          {...(!reduce ? { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.8, delay: 0.1, ease: 'easeOut' } } : {})}
+          {...(!reduce
+            ? {
+                initial: { opacity: 0, scale: 0.96 },
+                animate: { opacity: 1, scale: 1 },
+                transition: { duration: 0.8, delay: 0.1, ease: "easeOut" },
+              }
+            : {})}
           className="relative w-full max-w-[620px]"
         >
           <motion.div
-            animate={!reduce ? { y: [0, -8, 0], rotate: [0, 0.25, 0], scale: [1, 1.008, 1] } : undefined}
-            transition={!reduce ? { duration: 14, repeat: Infinity, ease: 'easeInOut' } : undefined}
+            animate={
+              !reduce
+                ? { y: [0, -8, 0], rotate: [0, 0.25, 0], scale: [1, 1.008, 1] }
+                : undefined
+            }
+            transition={
+              !reduce
+                ? { duration: 14, repeat: Infinity, ease: "easeInOut" }
+                : undefined
+            }
             className="relative mx-auto aspect-[1.02/1] w-full"
-            style={{ transform: reduce ? undefined : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+            style={{
+              transform: reduce
+                ? undefined
+                : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            }}
           >
             <motion.div
               className="absolute inset-0 rounded-[2.8rem] border border-cyan-400/20 bg-[radial-gradient(circle_at_top,_rgba(41,182,255,0.18),_transparent_58%)] shadow-[0_0_200px_rgba(41,182,255,0.16)]"
-              animate={!reduce ? { opacity: [0.9, 1, 0.9], scale: [0.99, 1.01, 0.99] } : undefined}
-              transition={!reduce ? { duration: 12, repeat: Infinity, ease: 'easeInOut' } : undefined}
+              animate={
+                !reduce
+                  ? { opacity: [0.9, 1, 0.9], scale: [0.99, 1.01, 0.99] }
+                  : undefined
+              }
+              transition={
+                !reduce
+                  ? { duration: 12, repeat: Infinity, ease: "easeInOut" }
+                  : undefined
+              }
             />
             <motion.div
               className="surface-panel absolute inset-[7%] overflow-hidden rounded-[2.45rem] p-8"
-              whileHover={!reduce ? { y: -4, scale: 1.005, borderColor: 'rgba(46, 199, 255, 0.24)' } : undefined}
-              transition={!reduce ? { type: 'spring', stiffness: 180, damping: 22 } : undefined}
+              whileHover={
+                !reduce
+                  ? {
+                      y: -4,
+                      scale: 1.005,
+                      borderColor: "rgba(46, 199, 255, 0.24)",
+                    }
+                  : undefined
+              }
+              transition={
+                !reduce
+                  ? { type: "spring", stiffness: 180, damping: 22 }
+                  : undefined
+              }
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,245,255,0.12),transparent_24%),radial-gradient(circle_at_70%_80%,rgba(107,77,255,0.12),transparent_24%)]" />
               <div className="absolute inset-x-[10%] top-[10%] h-[160px] rounded-full bg-cyan-400/10 blur-3xl" />

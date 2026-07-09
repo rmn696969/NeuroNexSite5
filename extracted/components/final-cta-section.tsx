@@ -1,30 +1,38 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { SectionEyebrow } from './ui/decorative-elements';
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { SectionEyebrow } from "./ui/decorative-elements";
 
-const trustIndicators = ['Индивидуальная стратегия', 'Быстрый старт', 'Масштабируемые решения'];
+const trustIndicators = [
+  "Индивидуальная стратегия",
+  "Быстрый старт",
+  "Масштабируемые решения",
+];
 
 export function FinalCtaSection() {
   return (
-    <section id="final-cta" className="relative isolate overflow-hidden px-6 py-24 sm:py-28 lg:px-10 lg:py-32">
+    <section
+      id="final-cta"
+      className="relative isolate overflow-hidden px-6 py-24 sm:py-28 lg:px-10 lg:py-32"
+    >
       <div className="mx-auto flex min-h-[90vh] max-w-1440 items-center">
         <div className="relative z-10 grid w-full items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
             className="max-w-[720px]"
           >
             <SectionEyebrow label="Следующий шаг" />
             <h2 className="mt-5 max-w-[12ch] font-['var(--font-space-grotesk)'] text-[2.2rem] font-semibold leading-[0.95] text-white sm:text-[3rem] lg:text-[4.2rem]">
-              Готовы построить
-              бизнес будущего?
+              Готовы построить бизнес будущего?
             </h2>
             <p className="mt-6 max-w-[650px] text-[1rem] leading-8 text-slate-300 sm:text-[1.08rem]">
-              Мы анализируем процессы вашей компании, проектируем интеллектуальную цифровую инфраструктуру и внедряем решения, которые работают на рост бизнеса.
+              Мы анализируем процессы вашей компании, проектируем
+              интеллектуальную цифровую инфраструктуру и внедряем решения,
+              которые работают на рост бизнеса.
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -48,7 +56,10 @@ export function FinalCtaSection() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {trustIndicators.map((item) => (
-                <div key={item} className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-200 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <div
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-200 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                >
                   ✓ {item}
                 </div>
               ))}
@@ -59,12 +70,16 @@ export function FinalCtaSection() {
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative mx-auto w-full max-w-[620px]"
           >
             <motion.div
-              animate={{ y: [0, -8, 0], rotate: [0, 0.35, 0], scale: [1, 1.008, 1] }}
-              transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+              animate={{
+                y: [0, -8, 0],
+                rotate: [0, 0.35, 0],
+                scale: [1, 1.008, 1],
+              }}
+              transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
               className="relative aspect-[1/1]"
             >
               <div className="absolute inset-0 rounded-[2.8rem] border border-cyan-400/20 bg-[radial-gradient(circle_at_top,_rgba(41,182,255,0.16),_transparent_58%)] shadow-[0_0_220px_rgba(41,182,255,0.16)]" />

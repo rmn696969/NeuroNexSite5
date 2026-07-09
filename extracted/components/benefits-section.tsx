@@ -1,44 +1,51 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { ArrowUpRight, BrainCircuit, Clock3, Compass, Layers3, ShieldCheck, TrendingUp } from 'lucide-react';
-import { GlassPanel, SectionEyebrow } from './ui/decorative-elements';
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Clock3,
+  Compass,
+  Layers3,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
+import { GlassPanel, SectionEyebrow } from "./ui/decorative-elements";
 
 const cards = [
   {
-    title: 'Рост продаж',
+    title: "Рост продаж",
     description:
-      'Интеллектуальные цифровые сотрудники помогают обрабатывать обращения быстрее и работать без выходных.',
+      "Интеллектуальные цифровые сотрудники помогают обрабатывать обращения быстрее и работать без выходных.",
     icon: TrendingUp,
   },
   {
-    title: 'Экономия времени',
+    title: "Экономия времени",
     description:
-      'Автоматизация рутинных процессов освобождает команду для действительно важных задач.',
+      "Автоматизация рутинных процессов освобождает команду для действительно важных задач.",
     icon: Clock3,
   },
   {
-    title: 'Автоматическое создание контента',
+    title: "Автоматическое создание контента",
     description:
-      'Тексты, изображения и рекламные материалы создаются значительно быстрее.',
+      "Тексты, изображения и рекламные материалы создаются значительно быстрее.",
     icon: BrainCircuit,
   },
   {
-    title: 'Единая цифровая экосистема',
+    title: "Единая цифровая экосистема",
     description:
-      'Все бизнес-процессы объединяются в одну интеллектуальную систему.',
+      "Все бизнес-процессы объединяются в одну интеллектуальную систему.",
     icon: Layers3,
   },
   {
-    title: 'Полный контроль',
-    description:
-      'Все показатели компании доступны в режиме реального времени.',
+    title: "Полный контроль",
+    description: "Все показатели компании доступны в режиме реального времени.",
     icon: ShieldCheck,
   },
   {
-    title: 'Быстрое масштабирование',
+    title: "Быстрое масштабирование",
     description:
-      'Новые процессы запускаются быстрее без увеличения нагрузки на команду.',
+      "Новые процессы запускаются быстрее без увеличения нагрузки на команду.",
     icon: Compass,
   },
 ];
@@ -53,7 +60,8 @@ export function BenefitsSection() {
             Результат, который ощущается в каждом процессе.
           </h2>
           <p className="mt-5 max-w-[720px] text-[1.02rem] leading-8 text-slate-300 sm:text-[1.08rem]">
-            Системы работают так, чтобы каждая операция приводила к более быстрому и устойчивому росту.
+            Системы работают так, чтобы каждая операция приводила к более
+            быстрому и устойчивому росту.
           </p>
         </div>
 
@@ -63,11 +71,19 @@ export function BenefitsSection() {
             return (
               <motion.article
                 key={card.title}
-                initial={{ opacity: 0, y: 24, filter: 'blur(12px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: index * 0.05, ease: 'easeOut' }}
-                whileHover={{ y: -6, scale: 1.005, borderColor: 'rgba(46, 199, 255, 0.28)' }}
+                transition={{
+                  duration: 0.9,
+                  delay: index * 0.05,
+                  ease: "easeOut",
+                }}
+                whileHover={{
+                  y: -6,
+                  scale: 1.005,
+                  borderColor: "rgba(46, 199, 255, 0.28)",
+                }}
                 className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] p-8 shadow-[0_24px_90px_rgba(2,8,23,0.22)] backdrop-blur-2xl transition-all lg:p-10"
               >
                 <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr]">

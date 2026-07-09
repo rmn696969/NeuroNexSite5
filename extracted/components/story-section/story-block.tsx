@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { GlassPanel } from '../ui/decorative-elements';
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { GlassPanel } from "../ui/decorative-elements";
 
 interface StoryBlockProps {
   eyebrow: string;
@@ -10,7 +10,7 @@ interface StoryBlockProps {
   description: string;
   cta: string;
   illustrationTitle: string;
-  imagePosition: 'left' | 'right';
+  imagePosition: "left" | "right";
   accent?: string;
   detail?: string;
 }
@@ -23,14 +23,14 @@ export function StoryBlock({
   illustrationTitle,
   imagePosition,
 }: StoryBlockProps) {
-  const isImageRight = imagePosition === 'right';
+  const isImageRight = imagePosition === "right";
 
   return (
     <motion.section
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
       className="relative flex min-h-[78vh] items-center overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.025] px-8 py-16 shadow-[0_30px_120px_rgba(2,8,23,0.2)] backdrop-blur-2xl sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(41,182,255,0.09),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(107,77,255,0.08),transparent_28%)]" />
@@ -39,11 +39,15 @@ export function StoryBlock({
           <>
             <div className="order-2 lg:order-1">
               <div className="max-w-[620px]">
-                <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">{eyebrow}</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">
+                  {eyebrow}
+                </p>
                 <h3 className="mt-5 font-['var(--font-space-grotesk)'] text-[2.2rem] font-semibold leading-[0.96] text-white sm:text-[2.8rem] lg:text-[3.3rem]">
                   {title}
                 </h3>
-                <p className="mt-6 max-w-[560px] text-[1.02rem] leading-8 text-slate-300 sm:text-[1.08rem]">{description}</p>
+                <p className="mt-6 max-w-[560px] text-[1.02rem] leading-8 text-slate-300 sm:text-[1.08rem]">
+                  {description}
+                </p>
                 <Link
                   href="#contact"
                   className="mt-8 inline-flex items-center text-sm font-semibold uppercase tracking-[0.28em] text-cyan-200 transition duration-300 hover:text-white"
@@ -52,7 +56,11 @@ export function StoryBlock({
                 </Link>
               </div>
             </div>
-            <motion.div whileHover={{ scale: 1.01, y: -4 }} transition={{ duration: 0.4, ease: 'easeOut' }} className="order-1 lg:order-2">
+            <motion.div
+              whileHover={{ scale: 1.01, y: -4 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="order-1 lg:order-2"
+            >
               <GlassPanel className="relative mx-auto aspect-[1.05/1] w-full max-w-[560px] overflow-hidden p-8">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,245,255,0.14),transparent_22%),radial-gradient(circle_at_70%_80%,rgba(107,77,255,0.14),transparent_20%)]" />
                 <div className="absolute inset-x-8 top-8 h-32 rounded-full bg-cyan-400/12 blur-3xl" />
@@ -74,7 +82,11 @@ export function StoryBlock({
           </>
         ) : (
           <>
-            <motion.div whileHover={{ scale: 1.01, y: -4 }} transition={{ duration: 0.4, ease: 'easeOut' }} className="order-1">
+            <motion.div
+              whileHover={{ scale: 1.01, y: -4 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="order-1"
+            >
               <GlassPanel className="relative mx-auto aspect-[1.05/1] w-full max-w-[560px] overflow-hidden p-8">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,245,255,0.14),transparent_22%),radial-gradient(circle_at_70%_80%,rgba(107,77,255,0.14),transparent_20%)]" />
                 <div className="absolute inset-x-8 top-8 h-32 rounded-full bg-cyan-400/12 blur-3xl" />
@@ -95,11 +107,15 @@ export function StoryBlock({
             </motion.div>
             <div className="order-2">
               <div className="max-w-[620px]">
-                <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">{eyebrow}</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">
+                  {eyebrow}
+                </p>
                 <h3 className="mt-5 font-['var(--font-space-grotesk)'] text-[2.2rem] font-semibold leading-[0.96] text-white sm:text-[2.8rem] lg:text-[3.3rem]">
                   {title}
                 </h3>
-                <p className="mt-6 max-w-[560px] text-[1.02rem] leading-8 text-slate-300 sm:text-[1.08rem]">{description}</p>
+                <p className="mt-6 max-w-[560px] text-[1.02rem] leading-8 text-slate-300 sm:text-[1.08rem]">
+                  {description}
+                </p>
                 <Link
                   href="#contact"
                   className="mt-8 inline-flex items-center text-sm font-semibold uppercase tracking-[0.28em] text-cyan-200 transition duration-300 hover:text-white"

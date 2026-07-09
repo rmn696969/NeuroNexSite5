@@ -235,4 +235,3 @@ How does this help the customer's business?
 Visitors should think:
 
 "My company should work like this."
-
